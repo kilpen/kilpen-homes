@@ -10,6 +10,16 @@
     form.querySelectorAll('[data-state]').forEach((p) => { p.hidden = p.dataset.state !== e.target.value; });
   });
 
+  // A link such as apply.html?home=upper fills in the home for the applicant.
+  const want = new URLSearchParams(location.search).get('home');
+  if (want && form.elements.home) fetch('homes.json').then((r) => r.json()).then((all) => {
+    const h = Object.hasOwn(all, want) && all[want];
+    if (!h || form.elements.home.value) return;
+    form.elements.home.value = h.home;
+    const pick = form.querySelector(`[name=state][value="${h.state}"]`);
+    if (pick) { pick.checked = true; pick.dispatchEvent(new Event('change', { bubbles: true })); }
+  }).catch(() => {});
+
   // Shrinking a photo also drops the location stored inside it.
   async function shrink(file) {
     try {

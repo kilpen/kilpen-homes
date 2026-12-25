@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ask or book a walkthrough | kilpen.homes</title>
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="form.js" defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Main"><a class="mark" href="./"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#ffc44d" opacity=".35"/><circle cx="10" cy="10" r="5" fill="#ffc44d"/></svg>kilpen.homes</a>
+<span class="links"><a href="repair.html">Repairs</a><a class="go" href="apply.html">Apply</a></span></nav>
+<header class="plain"><h1>Ask or book a walkthrough</h1><p>Your message goes straight to the owners.</p></header>
+<main id="main">
+<div class="formwrap"><form id="form" action="https://n8n.kilpen.com/webhook/rental-question" method="post" enctype="multipart/form-data">
+<div class="field"><label for="home">Which home?</label><select id="home" name="home" required><option value="">Choose one</option><option>Fort Weaver House, Upper Unit</option><option>Fort Weaver House, Lower Unit</option><option>Last Light Ohana</option><option>Not sure yet</option></select></div><fieldset class="field"><legend>What would you like?</legend><label class="pick"><input type="radio" name="want" value="A video walkthrough" required>A video walkthrough</label><label class="pick"><input type="radio" name="want" value="An in-person walkthrough" required>An in-person walkthrough</label><label class="pick"><input type="radio" name="want" value="An answer to a question" required>An answer to a question</label></fieldset><div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" required autocomplete="name" maxlength="120"></div><div class="pair"><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" maxlength="200"></div><div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div></div><div class="field"><label for="times">Good days and times (optional)</label><p class="hint" id="times-h">Include your time zone if you're not in the same place as the home.</p><input id="times" name="times" type="text" aria-describedby="times-h" maxlength="300"></div><div class="field"><label for="movein">When you'd like to move in (optional)</label><input id="movein" name="movein" type="date"></div><div class="field"><label for="pets">Pets (optional)</label><p class="hint" id="pets-h">How many, what kind and what size. Service and support animals are not pets, so leave them out.</p><input id="pets" name="pets" type="text" aria-describedby="pets-h" maxlength="300"></div><div class="field"><label for="message">Your message</label><textarea id="message" name="message" required maxlength="3000"></textarea></div>
+<div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAHApk7_cBhED55ax" data-size="flexible" data-theme="light"></div>
+<button type="submit">Send message</button>
+<p class="msg" role="alert"></p>
+</form>
+<section id="done" hidden tabindex="-1"><h2>We have your message</h2><p>We will reply by email.</p></section></div>
+</main>
+<footer><div><p class="mark">kilpen.homes</p><p>Homes in Hawaii and California, looked after by the people who own them.</p></div>
+<ul><li><a href="fort-weaver.html">Fort Weaver House</a></li><li><a href="westbrook.html">Westbrook House</a></li><li><a href="last-light.html">Last Light Ohana</a></li></ul>
+<ul><li><a href="ask.html">Ask or book a walkthrough</a></li><li><a href="apply.html">Apply for a home</a></li><li><a href="repair.html">Report a repair</a></li><li><a href="apply.html#fair-housing">Fair housing</a></li></ul></footer>
+</body>
+</html>
