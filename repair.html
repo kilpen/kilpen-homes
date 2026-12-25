@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Report a repair | kilpen.homes</title>
+<link rel="stylesheet" href="style.css">
+<script src="form.js" defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+<header><div><a class="plaque" href="./">kilpen.homes</a><h1>Report a repair</h1><p>Tell us what's wrong and we'll arrange to fix it.</p></div></header>
+<main>
+<div class="call"><strong>Fire, gas smell or danger to anyone? Call 911 first.</strong>
+For flooding, sewage or no power, call us at <a href="tel:+1number-removed">number-removed</a>. Don't wait for a reply to this form.</div><form id="form" action="https://n8n.kilpen.com/webhook/rental-repair" method="post" enctype="multipart/form-data">
+<div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" required autocomplete="name" maxlength="120"></div><div class="pair"><div class="field"><label for="email">Email</label><p class="hint" id="email-h">Use the email on your lease if you can.</p><input id="email" aria-describedby="email-h" name="email" type="email" required autocomplete="email" maxlength="200"></div><div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required autocomplete="tel" maxlength="40"></div></div><div class="field"><label for="address">Address and unit</label><input id="address" name="address" type="text" required autocomplete="street-address" maxlength="200"></div><div class="field"><label for="title">What needs fixing?</label><p class="hint" id="title-h">A few words, such as “Kitchen sink leaking”.</p><input id="title" name="title" type="text" required aria-describedby="title-h" maxlength="120"></div><div class="field"><label for="details">Tell us more</label><p class="hint" id="details-h">Where it is, when it started, and anything you have tried.</p><textarea id="details" name="details" required aria-describedby="details-h" maxlength="4000"></textarea></div><fieldset class="field"><legend>How soon does it need attention?</legend><label class="pick"><input type="radio" name="priority" value="urgent" required>Urgent: it is causing damage, or something essential isn't working</label><label class="pick"><input type="radio" name="priority" value="normal" required>Soon: it needs fixing but can wait a few days</label><label class="pick"><input type="radio" name="priority" value="low" required>Whenever you're next here</label></fieldset><div class="field"><label for="photos">Photos (optional)</label><p class="hint" id="photos-h">Up to 5.</p><input id="photos" name="photos" type="file" aria-describedby="photos-h" accept="image/*" multiple="multiple"></div><fieldset class="field"><legend>If you're not home, may we come in to fix it?</legend><label class="pick"><input type="radio" name="entry" value="Yes" required>Yes</label><label class="pick"><input type="radio" name="entry" value="Please contact me first" required>Please contact me first</label></fieldset><div class="field"><label for="times">Good times to visit (optional)</label><p class="hint" id="times-h">Mention pets we should know about.</p><input id="times" name="times" type="text" aria-describedby="times-h" maxlength="300"></div>
+<div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAHApk7_cBhED55ax" data-size="flexible" data-theme="light"></div>
+<button type="submit">Send repair request</button>
+<p class="msg" role="alert"></p>
+</form>
+<section id="done" hidden tabindex="-1"><h2>We have your repair request</h2><p>We will contact you to arrange the repair. If it gets worse, call <a href="tel:+1number-removed">number-removed</a>.</p></section>
+</main>
+</body>
+</html>

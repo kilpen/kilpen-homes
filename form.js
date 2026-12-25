@@ -1,0 +1,56 @@
+(() => {
+  const form = document.getElementById('form');
+  const msg = form.querySelector('.msg');
+  const button = form.querySelector('button');
+  const id = crypto.randomUUID(); // same id on a retry, so a repair is never filed twice
+
+  // Show only the rights notice for the chosen state (both until one is chosen).
+  form.addEventListener('change', (e) => {
+    if (e.target.name !== 'state') return;
+    form.querySelectorAll('[data-state]').forEach((p) => { p.hidden = p.dataset.state !== e.target.value; });
+  });
+
+  // Shrinking a photo also drops the location stored inside it.
+  async function shrink(file) {
+    try {
+      const img = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      const k = Math.min(1, 1800 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      return await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.85)) || file;
+    } catch { return file; }
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.textContent = '';
+    const data = new FormData(form);
+    const photos = data.getAll('photos').filter((f) => f.size);
+    data.delete('photos');
+    if (photos.length > 5) { msg.textContent = 'Choose up to 5 photos.'; return; }
+    if (!data.get('cf-turnstile-response')) { msg.textContent = 'Wait for the security check above the button to finish, then send again.'; return; }
+    const label = button.textContent;
+    button.disabled = true; button.textContent = 'Sending…';
+    try {
+      data.set('id', id);
+      for (const [i, p] of photos.entries()) {
+        const small = await shrink(p);
+        if (small.size > 10 * 1024 * 1024) throw new Error(`“${p.name}” is too large. Choose a smaller photo.`);
+        data.append(`photo${i}`, small, small === p ? p.name : `photo-${i + 1}.jpg`);
+      }
+      let res;
+      try { res = await fetch(form.action, { method: 'POST', body: data }); }
+      catch { throw new Error('This did not send. Check your connection and try again.'); }
+      const reply = await res.json().catch(() => ({}));
+      if (!res.ok || !reply.ok) throw new Error(reply.error || 'This did not send. Try again in a few minutes.');
+      document.querySelector('.call')?.remove();
+      form.hidden = true;
+      const done = document.getElementById('done');
+      done.hidden = false; done.focus(); window.scrollTo(0, 0);
+    } catch (err) {
+      msg.textContent = err.message;
+      window.turnstile?.reset(); // each check works once
+    } finally { button.disabled = false; button.textContent = label; }
+  });
+})();
