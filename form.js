@@ -16,9 +16,20 @@
     const h = Object.hasOwn(all, want) && all[want];
     if (!h || form.elements.home.value) return;
     form.elements.home.value = h.home;
+    if (form.elements.home.value === h.home) remember(want, h);
     const pick = form.querySelector(`[name=state][value="${h.state}"]`);
     if (pick) { pick.checked = true; pick.dispatchEvent(new Event('change', { bubbles: true })); }
   }).catch(() => {});
+
+  // Keep the visitor's place: say which home the form is for, and offer the way back to its page before and after sending.
+  function remember(key, h) {
+    const link = () => Object.assign(document.createElement('a'), { href: h.page, textContent: h.home });
+    const top = document.querySelector('[data-for]');
+    if (top) { top.append('For ', link(), '. Change it below if that is not right.'); top.hidden = false; }
+    const back = document.querySelector('[data-back]');
+    if (back) { back.append('You were looking at ', link(), '.'); back.hidden = false; }
+    document.querySelectorAll('a[data-keep-home]').forEach((a) => { a.href = `${a.getAttribute('href')}?home=${encodeURIComponent(key)}`; });
+  }
 
   // Shrinking a photo also drops the location stored inside it.
   async function shrink(file) {
@@ -56,6 +67,7 @@
       if (!res.ok || !reply.ok) throw new Error(reply.error || 'This did not send. Try again in a few minutes.');
       document.querySelector('.call')?.remove();
       form.hidden = true;
+      document.body.classList.add('sent');
       const done = document.getElementById('done');
       done.hidden = false; done.focus(); window.scrollTo(0, 0);
     } catch (err) {
