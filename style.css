@@ -162,7 +162,7 @@ button[type=submit]{width:100%;justify-content:center}
 .homes td:first-of-type,.homes td:last-child{grid-column:1/-1}.homes td:first-of-type::before,.homes td:last-child::before{content:none}
 }
 @media(max-width:36rem){
-.nav a{padding:0;font-size:1rem}.top{position:static}html{scroll-padding-top:1rem}
+.nav a{padding:0;font-size:clamp(.875rem,4.3vw,1rem)}.top{position:static}html{scroll-padding-top:1rem}
 .top .in{flex-direction:column;padding-bottom:0}.nav{width:100%}.nav ul{justify-content:space-between}
 .sheet>div{grid-template-columns:minmax(0,1fr)}
 .street{padding-inline:.5rem}.street strong{font-size:1rem}.street span{font-size:.95rem}
