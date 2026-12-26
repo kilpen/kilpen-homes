@@ -1,6 +1,6 @@
 @font-face{font-family:SG;src:url(fonts/schibsted-grotesk-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1EFF}
 @font-face{font-family:SG;src:url(fonts/schibsted-grotesk-latin.woff2) format("woff2");font-weight:400 900;font-display:swap}
-/* A reference guide: white pages, garnet for links (KilPen Tech colors, 2026-12-25), and the houses at dusk as the only picture. Mango is only the porch light. */
+/* A reference guide: white pages, garnet for links (KilPen Tech colors), and the houses as the only pictures. Green dot = open to rent, red dot = rented. */
 :root{--ink:#1c1e20;--soft:#55585a;--night:#17191a;--dusk:#2a2627;--ember:#54252a;--garnet:#8c1d24;--pool:#ecede8;--mist:#f3f4f0;--line:#d3d6cf;--mango:#ffc44d;--red:#b02525;--paper:#fff;--w:68rem;--g:clamp(1.25rem,4vw,3rem);--pad:max(var(--g),calc((100vw - var(--w))/2))}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
@@ -17,8 +17,8 @@ dl,dd,figure{margin:0}
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:9;background:#fff;padding:.5rem 1rem}
 .ok{margin-right:-.09em;margin-left:-.05em}
 .defs{position:absolute}
-.dot{display:inline-block;flex:none;width:.7rem;height:.7rem;margin-right:.5rem;border:2px solid var(--garnet);border-radius:50%}
-.dot.on{background:var(--garnet)}.dot.off{border-color:var(--soft)}
+.dot{display:inline-block;flex:none;width:.7rem;height:.7rem;margin-right:.5rem;border-radius:50%;background:var(--red)}
+.dot.open{background:#23803a}
 
 .top{position:sticky;top:0;z-index:6;background:var(--paper);border-bottom:1px solid var(--line)}
 .top .in{display:flex;justify-content:space-between;align-items:center;gap:.25rem 1.5rem;padding:.5rem var(--pad)}
@@ -31,27 +31,21 @@ dl,dd,figure{margin:0}
 .head p{margin-top:.75rem;font-size:1.15rem;line-height:1.5}
 .head .status{display:flex;align-items:center;font-size:1.0625rem;font-weight:650}
 .withpic{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:center}
-.pic,.street{background:linear-gradient(var(--night) 0 35%,var(--dusk) 35% 58%,var(--ember) 58% 78%,var(--garnet) 78%)}
-.pic{padding:1.25rem 1.5rem 0;border-radius:.4rem;overflow:hidden;border-bottom:8px solid var(--night)}
-.house{display:block;width:100%;overflow:visible}
+.house{display:block;width:100%;border-radius:.5rem;overflow:hidden}
 .unit{transition:opacity .25s}.unit.dim{opacity:.3}
 svg a{cursor:pointer}
-svg a:hover .unit,svg a:focus-visible .unit{opacity:1;filter:drop-shadow(0 0 6px #ffc44d)}
+svg a:hover .unit,svg a:focus-visible .unit{opacity:1;filter:drop-shadow(0 0 5px #17191a)}
 svg a:focus-visible{outline:none}
 .crumb ol{display:flex;flex-wrap:wrap;margin:0 0 .25rem;padding:0;list-style:none}
 .crumb li:not(:last-child)::after{content:"/";margin:0 .6rem;color:var(--soft)}
 .crumb a{display:inline-block;padding:.55rem 0}
 
-/* The houses: pick one */
-.street{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:1.5rem var(--pad) 0;list-style:none}
-.street li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
-.street .house{padding:0 clamp(.35rem,2vw,2rem);max-width:21rem;margin:auto auto 0}
-.street li>a{flex:none;min-height:5.5rem;padding:.85rem .5rem 1rem;background:var(--night);color:#fff;text-align:center;text-decoration:none;line-height:1.3}
-.street strong{display:block;font-size:1.15rem;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
-.street li>a:hover strong{text-decoration-thickness:3px}
-.street li>a:focus-visible{outline-color:var(--mango);outline-offset:-5px}
-.street li:first-child>a{border-image:conic-gradient(var(--night) 0 0) fill 0/0/0 100vw}
-.street{overflow:hidden}
+/* The houses: a picture, then the facts for each home in it */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;margin:0;padding:.25rem var(--pad) 0;list-style:none}
+.tiles h2{margin-top:1rem}.tiles h2 a{color:inherit}.tiles p{color:var(--soft)}
+.tiles ul{margin:.75rem 0 0;padding:0;list-style:none;border-top:2px solid var(--garnet)}
+.tiles ul li{display:grid;grid-template-columns:1fr 1fr;gap:0 .75rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.tiles .size,.tiles ul a,.tiles .when{grid-column:1/-1}.tiles ul a{justify-self:start;font-weight:650;font-size:1.1rem}.tiles .when{font-weight:600}
 .plain{padding:clamp(2rem,5vw,3rem) var(--pad) 0}.plain:last-child{padding-bottom:clamp(2.5rem,6vw,4rem)}.plain.first{padding-top:0}
 .plain h2{margin-bottom:.75rem}
 
@@ -61,7 +55,6 @@ th,td{padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--line);vertical-al
 thead th{color:var(--soft);font-weight:600;border-bottom:2px solid var(--garnet)}
 tbody th{font-weight:650}
 .drives,.small{max-width:36rem}.drives caption,.small caption{position:absolute;clip-path:inset(50%)}
-.homes td:last-child{white-space:nowrap}
 
 /* A fact sheet: contents on the left, facts on the right, always in the same order */
 .sheetpage{display:grid;grid-template-columns:13.5rem minmax(0,1fr);gap:3.5rem;padding:1rem var(--pad) clamp(2.5rem,6vw,4rem)}
@@ -147,8 +140,9 @@ button[disabled]{opacity:.6;cursor:wait}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.unit{transition:none}}
 @media(max-width:52rem){
+.tiles{grid-template-columns:minmax(0,1fr);gap:2.25rem}.tiles .house{max-width:28rem}
 .withpic,.sheetpage,.formpage{grid-template-columns:minmax(0,1fr)}
-.withpic{gap:1.25rem}.pic{max-width:24rem;width:100%}.pic .house{max-width:15rem;margin:0 auto}
+.withpic{gap:1.25rem}.pic{max-width:24rem;width:100%}
 .sheetpage{gap:1.75rem}
 .toc{position:static;max-height:none;padding:.9rem 1.1rem 1rem;background:var(--mist)}.toc ul{columns:2;column-gap:1.25rem}.toc li{break-inside:avoid}.toc a{padding:.55rem 0}
 .foot .in{grid-template-columns:1fr 1fr}
@@ -156,19 +150,10 @@ button[disabled]{opacity:.6;cursor:wait}
 button[type=submit]{width:100%;justify-content:center}
 .next .btn{width:100%;justify-content:center}.next li:first-child{width:100%}
 }
-@media(max-width:44rem){
-/* The wide table becomes one block per home */
-.homes,.homes caption,.homes tbody,.homes tr{display:block}.homes thead{position:absolute;clip-path:inset(50%)}
-.homes tr{display:grid;grid-template-columns:repeat(2,1fr);padding:.85rem 0;border-bottom:1px solid var(--line)}
-.homes th,.homes td{padding:.15rem 0;border:0}.homes tbody th{grid-column:1/-1;font-size:1.1rem}
-.homes td::before{content:attr(data-h) ": ";color:var(--soft)}
-.homes td:first-of-type,.homes td:last-child{grid-column:1/-1}.homes td:first-of-type::before,.homes td:last-child::before{content:none}
-}
 @media(max-width:36rem){
 .nav a{padding:0;font-size:clamp(.875rem,4.3vw,1rem)}.top{position:static}html{scroll-padding-top:1rem}
 .top .in{flex-direction:column;padding-bottom:0}.nav{width:100%}.nav ul{justify-content:space-between}
 .sheet>div{grid-template-columns:minmax(0,1fr)}
-.street{padding-inline:.5rem}.street strong{font-size:1rem}.street span{font-size:.95rem}
 .both{font-size:1rem}.both th,.both td{padding-right:.6rem}
 .foot .in{grid-template-columns:1fr}
 }
