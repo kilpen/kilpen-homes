@@ -4,21 +4,25 @@
   const button = form.querySelector('button');
   const id = crypto.randomUUID(); // same id on a retry, so a repair is never filed twice
 
-  // Show only the rights notice for the chosen state (both until one is chosen).
-  form.addEventListener('change', (e) => {
-    if (e.target.name !== 'state') return;
-    form.querySelectorAll('[data-state]').forEach((p) => { p.hidden = p.dataset.state !== e.target.value; });
-  });
+  // The chosen home gives the state. Show only that state's rights notice (both until a home is chosen).
+  const home = form.elements.home, state = form.elements.state;
+  function setState() {
+    if (!state) return;
+    state.value = home.selectedOptions[0]?.dataset.state || '';
+    form.querySelectorAll('p[data-state]').forEach((p) => { p.hidden = !!state.value && p.dataset.state !== state.value; });
+  }
+  home?.addEventListener('change', setState);
+  window.addEventListener('pageshow', setState); // the browser may restore an earlier choice
 
   // A link such as apply.html?home=upper fills in the home for the applicant.
   const want = new URLSearchParams(location.search).get('home');
   if (want && form.elements.home) fetch('homes.json').then((r) => r.json()).then((all) => {
     const h = Object.hasOwn(all, want) && all[want];
-    if (!h || form.elements.home.value) return;
-    form.elements.home.value = h.home;
-    if (form.elements.home.value === h.home) remember(want, h);
-    const pick = form.querySelector(`[name=state][value="${h.state}"]`);
-    if (pick) { pick.checked = true; pick.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (!h || home.value) return;
+    home.value = h.home;
+    if (home.selectedOptions[0]?.disabled) home.value = ''; // not open to rent
+    if (home.value === h.home) remember(want, h);
+    setState();
   }).catch(() => {});
 
   // Keep the visitor's place: say which home the form is for, and offer the way back to its page before and after sending.
@@ -46,6 +50,7 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     msg.textContent = '';
+    setState();
     const data = new FormData(form);
     const photos = data.getAll('photos').filter((f) => f.size);
     data.delete('photos');
