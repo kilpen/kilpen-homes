@@ -81,6 +81,9 @@ tbody th{font-weight:650}
 .places{margin:0;padding:0;list-style:none}
 .places li{display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
 .places strong{font-weight:650}.places span{color:var(--soft)}.places p{grid-column:1/-1}
+/* how.html: the steps are a summary in a panel; the full sections follow under "The details" */
+.secs>#steps{margin-bottom:2.75rem;padding:1.5rem 1.6rem 1.6rem;border-top:4px solid var(--garnet);background:var(--mist)}#steps>ol+p{margin-top:.9rem}
+.details{margin:0 0 2rem;padding-bottom:.6rem;border-bottom:2px solid var(--garnet);font-size:1.9rem;font-weight:750;line-height:1.2;letter-spacing:-.015em}
 .steps{margin:.75rem 0 0;padding-left:1.4rem}.steps li{padding:.4rem 0 .4rem .3rem}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 1rem}
 .shots img,.shots video{display:block;width:100%;border-radius:.3rem}.shots img{aspect-ratio:4/3;object-fit:cover}.film{grid-column:1/-1}
