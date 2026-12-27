@@ -160,3 +160,19 @@ button[type=submit]{width:100%;justify-content:center}
 .both{font-size:1rem}.both th,.both td{padding-right:.6rem}
 .foot .in{grid-template-columns:1fr}
 }
+
+/* The Oʻahu map (oahu.py): names on the map on wide screens, numbers matched to the list below it on small ones */
+.map svg{display:block;width:100%;height:auto;border-radius:.3rem;background:#dfeaed}
+.map .sea{fill:#dfeaed;fill-rule:evenodd}.map .land{fill:#f8f7f1;stroke:#9fb3b8;stroke-width:1.2}.map .mil{fill:#cfd5c4}
+.map .hwy,.map .fwy{fill:none;stroke:#c9c4b6;stroke-width:1.6;stroke-linejoin:round}.map .fwy{stroke:#a9a18d;stroke-width:3}
+.map text{font-size:15px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-opacity:.85;stroke-width:3.5px;stroke-linejoin:round}
+.map .base{--k:#46573a}.map .see{--k:#1d6078}.map .ww2{--k:var(--garnet)}
+.map .base,.map .see,.map .ww2{fill:var(--k)}.map .lead{fill:none;stroke:var(--k);stroke-width:1.3}
+.map .home circle{fill:var(--mango);fill-opacity:.75;stroke:#8a5d00;stroke-width:1.5}.map .home path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+.map .hl{font-size:18px;font-weight:750}
+.map .nums{display:none}.map .nums text{fill:#fff;stroke:none;font-size:25px;font-weight:700}
+.mapkey{display:grid;grid-template-columns:repeat(3,1fr);gap:0 1.5rem;margin-top:.5rem}
+.mapkey h3{display:flex;align-items:center;margin:1rem 0 .35rem}.mapkey i{flex:none;width:.7rem;height:.7rem;margin-right:.5rem;background:#46573a}
+.mapkey .see i{border-radius:50%;background:#1d6078}.mapkey .ww2 i{background:var(--garnet);transform:rotate(45deg)}
+.mapkey ol{margin:0;padding:0;list-style:none}.mapkey li{padding:.15rem 0;line-height:1.4}
+@media (max-width:44rem){.map .wide{display:none}.map .nums{display:block}.mapkey{grid-template-columns:1fr}.mapkey ol{padding-left:2rem;list-style:decimal}.mapkey li{padding-left:.25rem}}
